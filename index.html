@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090d12">
+
+    <title>LILY — A Botanical Experience</title>
+
+    <link rel="stylesheet" href="./style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <!-- Three.js module resolution -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+        }
+    }
+    </script>
+
+    <script type="module" src="./script.js"></script>
+</head>
+
+<body>
+
+    <div class="ambient-glow"></div>
+
+    <header class="topbar">
+        <a href="#" class="brand">LILY<span>.</span></a>
+
+        <span class="top-label">INTERACTIVE BOTANICAL STUDY</span>
+
+        <div class="live-status">
+            <span class="status-dot"></span>
+            3D EXPERIENCE
+        </div>
+    </header>
+
+    <main class="layout">
+
+        <section class="intro">
+            <p class="eyebrow">01 — THE ART OF BLOOMING</p>
+
+            <h1>
+                Nature, in its
+                <em>finest form.</em>
+            </h1>
+
+            <p class="intro-description">
+                Explore the delicate architecture and
+                extraordinary beauty of the lily flower
+                through an interactive 3D experience.
+            </p>
+
+            <div class="intro-divider"></div>
+
+            <p class="small-note">
+                A STUDY OF FORM, LIGHT AND NATURE.
+            </p>
+        </section>
+
+        <section class="viewer">
+
+            <div class="viewer-heading">
+                <span>SPECIMEN 001</span>
+                <span>LILIUM · WHITE LILY</span>
+            </div>
+
+            <div id="scene-container">
+
+                <div id="loading">
+                    <div class="loader"></div>
+                    <p>INITIALIZING 3D SPECIMEN</p>
+                </div>
+
+                <div id="error-message" hidden>
+                    <p>3D SCENE COULD NOT START</p>
+                    <span id="error-detail">
+                        Check your internet connection and reload.
+                    </span>
+                    <button id="retry-btn">TRY AGAIN</button>
+                </div>
+
+                <div class="scene-instruction">
+                    DRAG TO ROTATE · PINCH TO ZOOM
+                </div>
+
+            </div>
+
+            <div class="controls">
+
+                <button id="bloom-btn" class="primary-btn">
+                    ✦ Bloom flower
+                </button>
+
+                <button id="pause-btn" class="secondary-btn">
+                    Pause
+                </button>
+
+                <button id="reset-btn" class="secondary-btn">
+                    Reset
+                </button>
+
+            </div>
+
+            <div class="progress-section">
+
+                <div class="progress-label">
+                    <span>FLOWER DEVELOPMENT</span>
+                    <span id="progress-value">0%</span>
+                </div>
+
+                <input
+                    id="bloom-slider"
+                    type="range"
+                    min="0"
+                    max="100"
+                    value="0"
+                    aria-label="Flower bloom progress"
+                >
+
+            </div>
+
+        </section>
+
+        <aside class="information">
+
+            <article class="info-card">
+
+                <p class="eyebrow">BOTANICAL PROFILE</p>
+
+                <h2>The Lily</h2>
+
+                <p class="info-description">
+                    A flowering plant celebrated for its
+                    elegant petals, distinctive stamens
+                    and graceful natural structure.
+                </p>
+
+                <div class="separator"></div>
+
+                <div class="info-row">
+                    <span>GENUS</span>
+                    <strong>Lilium</strong>
+                </div>
+
+                <div class="info-row">
+                    <span>FAMILY</span>
+                    <strong>Liliaceae</strong>
+                </div>
+
+                <div class="info-row">
+                    <span>PLANT TYPE</span>
+                    <strong>Perennial</strong>
+                </div>
+
+            </article>
+
+            <article class="info-card quote-card">
+
+                <p class="eyebrow">A CLOSER LOOK</p>
+
+                <h3>Every petal has a story.</h3>
+
+                <p class="info-description">
+                    Discover the symmetry, texture and
+                    intricate details of a flower that
+                    has fascinated people for centuries.
+                </p>
+
+            </article>
+
+        </aside>
+
+    </main>
+
+    <footer>
+        <span>LILY — INTERACTIVE 3D BOTANICAL EXPERIENCE</span>
+        <span>DESIGNED WITH CURIOSITY.</span>
+    </footer>
+
+</body>
+</html>
