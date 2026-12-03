@@ -1,0 +1,163 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08110b">
+  <meta name="description" content="An interactive, real-time 3D botanical study of a white lily.">
+
+  <title>LILY — A Living Botanical</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="script.js"></script>
+</head>
+
+<body>
+  <div class="ambient ambient-left" aria-hidden="true"></div>
+  <div class="ambient ambient-right" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Lily home">
+      <span class="brand-mark">✳</span>
+      LILY<span class="brand-period">.</span>
+    </a>
+
+    <div class="collection-label">
+      DIGITAL BOTANICAL COLLECTION <span>/</span> 001
+    </div>
+
+    <div class="live-status">
+      <span class="live-dot"></span>
+      LIVE EXPERIENCE
+    </div>
+  </header>
+
+  <main class="layout" id="top">
+
+    <section class="intro" aria-labelledby="main-title">
+      <p class="eyebrow">THE BEAUTY OF NATURE</p>
+
+      <h1 id="main-title">
+        Where nature<br>becomes <em>art.</em>
+      </h1>
+
+      <p class="intro-copy">
+        An interactive study of the white lily.
+        Explore the delicate architecture of its petals
+        in a living, three-dimensional botanical experience.
+      </p>
+
+      <div class="specifications" aria-label="Specimen information">
+        <div class="spec-item">
+          <span>SPECIMEN</span>
+          <strong>WHITE LILY</strong>
+        </div>
+
+        <div class="spec-item">
+          <span>COLLECTION</span>
+          <strong>NO. 001</strong>
+        </div>
+
+        <div class="spec-item">
+          <span>RENDERING</span>
+          <strong>REAL-TIME 3D</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="visual" aria-label="Interactive 3D lily specimen">
+
+      <div class="visual-heading">
+        <span>01 / BOTANICAL SPECIMEN</span>
+        <span id="viewLabel">01 — CLOSED</span>
+      </div>
+
+      <div id="scene-container">
+        <div class="loading" id="loading" role="status" aria-live="polite">
+          <div class="loader"></div>
+          <span>PREPARING THE SPECIMEN</span>
+        </div>
+      </div>
+
+      <div class="scene-caption">
+        <span><i class="caption-dot"></i> DRAG TO ROTATE</span>
+        <span>INTERACTIVE 3D MODEL</span>
+      </div>
+
+    </section>
+
+    <section class="controls-panel" aria-labelledby="control-title">
+
+      <p class="eyebrow panel-eyebrow">THE BLOOMING PROCESS</p>
+
+      <h2 id="control-title">
+        A moment<br>of <em>transformation.</em>
+      </h2>
+
+      <p class="panel-description">
+        Guide the petals as they gradually unfold and
+        reveal the golden heart at the centre of the flower.
+      </p>
+
+      <div class="progress-row">
+        <label for="bloomSlider">BLOOM PROGRESS</label>
+        <strong id="progressValue">0%</strong>
+      </div>
+
+      <input
+        id="bloomSlider"
+        type="range"
+        min="0"
+        max="100"
+        value="0"
+        step="1"
+        aria-label="Flower blooming progress"
+      >
+
+      <div class="range-labels">
+        <span>CLOSED</span>
+        <span>FULL BLOOM</span>
+      </div>
+
+      <div class="button-group">
+        <button class="primary-button" id="bloomButton" type="button">
+          <span>✦</span> BLOOM FLOWER
+        </button>
+
+        <button class="secondary-button" id="resetButton" type="button">
+          RESET <span>↺</span>
+        </button>
+      </div>
+
+      <div class="status-card">
+        <div class="status-flower" aria-hidden="true">✿</div>
+
+        <div class="status-copy">
+          <span>SPECIMEN STATUS</span>
+          <strong id="statusText">RESTING</strong>
+        </div>
+
+        <span class="status-indicator" aria-hidden="true"></span>
+      </div>
+
+      <p class="interaction-tip">
+        <span>✧</span>
+        Drag the specimen to explore its form from different angles.
+      </p>
+
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>AN EXPERIMENT IN DIGITAL NATURE</span>
+    <span>BUILT WITH THREE.JS <b>·</b> 2026</span>
+  </footer>
+
+</body>
+</html>
