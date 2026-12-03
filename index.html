@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#91c7e8">
+  <title>Lily — A Flower Comes to Life</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+
+<body>
+  <main id="app">
+    <div class="topbar">
+      <div class="brand">
+        <span class="brand-icon">✿</span>
+        <div>
+          <h1>BOTANICA</h1>
+          <p>A living botanical experience</p>
+        </div>
+      </div>
+
+      <button id="soundButton" class="sound-button">
+        <span id="soundIcon">♪</span>
+        <span id="soundLabel">Sound off</span>
+      </button>
+    </div>
+
+    <section class="scene">
+      <div id="loading">Growing your little world...</div>
+      <div id="scene-container"></div>
+
+      <div class="scene-caption">
+        <span class="caption-tag">NATURE IN MOTION</span>
+        <h2 id="stageTitle">A new beginning</h2>
+        <p id="stageDescription">
+          Every flower begins with a little promise.
+        </p>
+      </div>
+
+      <div class="scene-controls">
+        <button id="cameraButton" title="Reset camera">↗</button>
+        <button id="fullscreenButton" title="Fullscreen">⛶</button>
+      </div>
+    </section>
+
+    <section class="control-panel">
+      <div class="progress-heading">
+        <div>
+          <span class="eyebrow">THE LIFE CYCLE</span>
+          <h2>Watch the lily bloom</h2>
+        </div>
+        <span id="progressText">0%</span>
+      </div>
+
+      <div class="progress-track">
+        <div id="progressFill"></div>
+      </div>
+
+      <div class="timeline">
+        <span>Seed</span>
+        <span>Growth</span>
+        <span>Bud</span>
+        <span>Bloom</span>
+      </div>
+
+      <div class="slider-container">
+        <label for="bloomSlider">Bloom progression</label>
+        <input
+          type="range"
+          id="bloomSlider"
+          min="0"
+          max="100"
+          value="0"
+        >
+      </div>
+
+      <div class="buttons">
+        <button id="bloomButton" class="primary-button">
+          ✿ Begin blooming
+        </button>
+
+        <button id="pauseButton" class="secondary-button">
+          Ⅱ Pause
+        </button>
+
+        <button id="replayButton" class="secondary-button">
+          ↻ Replay
+        </button>
+      </div>
+    </section>
+
+    <footer>
+      <span>BOTANICA © 2026</span>
+      <span>Created with curiosity and code.</span>
+    </footer>
+  </main>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
