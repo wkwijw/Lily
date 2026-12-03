@@ -1,0 +1,298 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --dark: #173c32;
+  --green: #28634c;
+  --cream: #f5f7ef;
+}
+
+body {
+  background: var(--cream);
+  color: var(--dark);
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+}
+
+#app {
+  width: 100%;
+  max-width: 1500px;
+  margin: auto;
+  padding: 22px 5%;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0 22px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-icon {
+  font-size: 36px;
+  color: #5b9568;
+}
+
+.brand h1 {
+  font-size: 17px;
+  letter-spacing: 4px;
+}
+
+.brand p {
+  font-size: 11px;
+  color: #718378;
+  margin-top: 4px;
+}
+
+.sound-button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: white;
+  padding: 11px 17px;
+  border-radius: 30px;
+  color: var(--dark);
+  box-shadow: 0 3px 15px #193d3210;
+}
+
+.scene {
+  height: min(69vh, 690px);
+  min-height: 420px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #9bc9e3;
+  box-shadow: 0 15px 45px #244b351a;
+}
+
+#scene-container {
+  position: absolute;
+  inset: 0;
+}
+
+#scene-container canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+
+#loading {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  font-size: 13px;
+  pointer-events: none;
+}
+
+.scene-caption {
+  position: absolute;
+  bottom: 27px;
+  left: 28px;
+  max-width: 350px;
+  color: white;
+  text-shadow: 0 2px 12px #152c3066;
+  pointer-events: none;
+}
+
+.caption-tag {
+  font-size: 10px;
+  letter-spacing: 3px;
+  font-weight: 700;
+}
+
+.scene-caption h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(25px, 4vw, 39px);
+  margin: 9px 0;
+}
+
+.scene-caption p {
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.scene-controls {
+  position: absolute;
+  right: 20px;
+  bottom: 22px;
+  display: flex;
+  gap: 9px;
+}
+
+.scene-controls button {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  color: var(--dark);
+  background: #ffffffd9;
+  font-size: 20px;
+}
+
+.control-panel {
+  margin-top: 25px;
+  background: white;
+  border-radius: 17px;
+  padding: 25px;
+  box-shadow: 0 8px 30px #193d320a;
+}
+
+.progress-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #79917e;
+  font-weight: 700;
+}
+
+.progress-heading h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 23px;
+  margin-top: 5px;
+}
+
+#progressText {
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--green);
+}
+
+.progress-track {
+  height: 6px;
+  margin-top: 22px;
+  background: #e9eee8;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+#progressFill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #82b77d, #326e4d);
+  transition: width .1s linear;
+}
+
+.timeline {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: #839087;
+  margin-top: 9px;
+}
+
+.slider-container {
+  margin-top: 25px;
+}
+
+.slider-container label {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+input[type="range"] {
+  display: block;
+  width: 100%;
+  margin-top: 13px;
+  accent-color: #45845a;
+  cursor: pointer;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.buttons button {
+  padding: 13px 19px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.primary-button {
+  background: var(--green);
+  color: white;
+}
+
+.secondary-button {
+  background: #edf2ec;
+  color: var(--dark);
+}
+
+.buttons button:active,
+.sound-button:active {
+  transform: scale(.97);
+}
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  padding: 25px 2px 5px;
+  font-size: 10px;
+  color: #89958a;
+  letter-spacing: 1px;
+}
+
+@media(max-width: 600px) {
+  #app {
+    padding: 14px;
+  }
+
+  .scene {
+    height: 65vh;
+    min-height: 440px;
+    border-radius: 14px;
+  }
+
+  .scene-caption {
+    left: 17px;
+    bottom: 20px;
+    max-width: 230px;
+  }
+
+  .scene-caption p {
+    font-size: 11px;
+  }
+
+  .control-panel {
+    padding: 19px 15px;
+  }
+
+  .buttons button {
+    flex: 1;
+    padding: 13px 10px;
+  }
+
+  footer {
+    font-size: 8px;
+    gap: 10px;
+  }
+}
